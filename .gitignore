@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+# dados do StatsBomb Open Data: gerados localmente por scripts/build_data.py, fora do repositório
+data/

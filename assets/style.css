@@ -1,0 +1,113 @@
+:root {
+  --fundo: #0F3D2E;
+  --gramado: #0C3326;
+  --linha: rgba(255, 255, 255, .55);
+  --amarelo: #FFD400;
+  --branco: #FFFFFF;
+  --texto: #EAF2EE;
+  --suave: #B9CEC5;
+  --titulo: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif-condensed, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--fundo); color: var(--texto);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+h1, h2 { font-family: var(--titulo); line-height: 1.15; color: var(--branco); }
+h1 { font-size: clamp(28px, 4.2vw, 44px); margin: 0 0 10px; font-weight: 700; }
+h2 { font-size: 26px; margin: 0 0 6px; font-weight: 600; }
+.lead { max-width: 68ch; margin: 0 0 22px; color: var(--texto); }
+a { color: var(--amarelo); }
+a:focus-visible, select:focus-visible, input:focus-visible, circle:focus-visible {
+  outline: 3px solid var(--amarelo); outline-offset: 2px;
+}
+code { font-size: .92em; }
+
+.painel {
+  display: grid; gap: 14px 24px;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  grid-template-areas: "controles controles" "status status" "campo placar" "campo detalhe";
+  align-items: start;
+}
+.controles { grid-area: controles; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.controles label { font-weight: 600; }
+select {
+  font: inherit; color: #10231B; background: var(--branco); border: 0; border-radius: 4px;
+  padding: 9px 12px; min-height: 44px; max-width: 100%;
+}
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 400 !important; }
+.check input { width: 20px; height: 20px; accent-color: var(--amarelo); }
+
+.campo { grid-area: campo; margin: 0; }
+#mapa { width: 100%; height: auto; display: block; }
+.linhas rect, .linhas circle, .linhas line { fill: none; stroke: var(--linha); stroke-width: 2.5; }
+.linhas .gramado { fill: var(--gramado); stroke-width: 3; }
+.linhas .ponto { fill: var(--linha); stroke: none; }
+.linhas .gol { stroke: var(--branco); stroke-width: 8; }
+.chutes circle { stroke-width: 3; cursor: pointer; fill-opacity: 0; }
+.chutes circle.mandante { stroke: var(--amarelo); fill: var(--amarelo); }
+.chutes circle.visitante { stroke: var(--branco); fill: var(--branco); }
+.chutes circle.gol { fill-opacity: .9; }
+.chutes circle:hover { stroke-width: 5; }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--suave); margin-top: 8px; }
+.legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.leg-gol { fill: var(--suave); stroke: var(--suave); stroke-width: 2; }
+.leg-sem { fill: none; stroke: var(--suave); stroke-width: 2; }
+
+.placar { grid-area: placar; }
+.status { grid-area: status; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.status[hidden] { display: none; }
+.status p { margin: 0; }
+.status p::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 50%;
+  border: 2px solid var(--amarelo); border-right-color: transparent; vertical-align: -1px; animation: gira .8s linear infinite; }
+.status.erro { color: var(--branco); background: #6B1E1E; padding: 10px 14px; border-left: 4px solid #FF8A80; }
+.status.erro p::before { content: "Erro:"; width: auto; height: auto; border: 0; border-radius: 0; animation: none; font-weight: 700; }
+.status button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 4px; background: var(--amarelo); color: #10231B; cursor: pointer; }
+.status button:focus-visible { outline: 3px solid var(--branco); outline-offset: 2px; }
+.carregando .campo, .carregando .placar { opacity: .45; }
+@keyframes gira { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .status p::before { animation: none; } }
+.time { display: grid; grid-template-columns: 1fr; padding: 10px 0 12px; border-top: 4px solid var(--amarelo); }
+.time.visitante { border-top-color: var(--branco); }
+.time .nome { font-family: var(--titulo); font-size: 24px; font-weight: 700; color: var(--branco); }
+.time .num { font-size: 15px; color: var(--suave); }
+.time .num i { font-style: normal; }
+.time .num b { font-size: 20px; color: var(--branco); font-variant-numeric: tabular-nums; }
+.fase { font-size: 14px; color: var(--suave); margin: 4px 0 0; }
+.detalhe { grid-area: detalhe; font-size: 15px; min-height: 96px; }
+.detalhe p { margin: 0 0 6px; }
+.detalhe strong { color: var(--amarelo); font-size: 20px; }
+
+.linha { margin-top: 44px; }
+.linha p { margin: 0 0 8px; color: var(--suave); }
+#acumulado { width: 100%; height: auto; display: block; }
+.eixo text { fill: var(--suave); font-size: 18px; }
+.eixo line, .eixo path { stroke: rgba(255, 255, 255, .3); }
+.curva { fill: none; stroke-width: 3.5; }
+.curva.mandante, .marca.mandante { stroke: var(--amarelo); }
+.curva.visitante, .marca.visitante { stroke: var(--branco); }
+.marca { fill: var(--fundo); stroke-width: 3; }
+.rotulo { font-size: 20px; font-weight: 600; }
+.rotulo.mandante { fill: var(--amarelo); }
+.rotulo.visitante { fill: var(--branco); }
+
+.lista { margin-top: 40px; }
+.rolagem { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid rgba(255, 255, 255, .14); white-space: nowrap; }
+th { color: var(--suave); font-weight: 600; }
+tr.linha-gol td { color: var(--amarelo); font-weight: 600; }
+
+.fonte { margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .2); font-size: 15px; color: var(--suave); }
+.fonte .logo { display: inline-block; background: var(--branco); padding: 12px 16px; border-radius: 3px; }
+.fonte .logo img { display: block; width: 240px; height: auto; }
+
+@media (max-width: 860px) {
+  .painel { grid-template-columns: 1fr; grid-template-areas: "controles" "status" "placar" "campo" "detalhe"; }
+  .placar { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .placar .fase { grid-column: 1 / -1; }
+  .controles select { width: 100%; }
+  .chutes circle { stroke-width: 4; }
+}
